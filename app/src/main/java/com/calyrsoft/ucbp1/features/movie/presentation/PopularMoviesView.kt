@@ -12,9 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedCard
@@ -28,6 +25,9 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.calyrsoft.ucbp1.features.movie.domain.model.MovieModel
 import org.koin.androidx.compose.koinViewModel
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.outlined.FavoriteBorder
 
 @Composable
 fun PopularMoviesView( movies: List<MovieModel>, viewModel: PopularMoviesViewModel = koinViewModel()) {
@@ -74,7 +74,7 @@ fun CardMovie(movie: MovieModel, viewModel: PopularMoviesViewModel) {
                     .fillMaxWidth(),
                 maxLines = 2
             )
-            StarRating(rating = movie.rating, onRatingChanged = {
+            HeartRating(rating = movie.rating, onRatingChanged = {
                 viewModel.rateMovie(movie.id, it)
             })
         }
@@ -82,7 +82,7 @@ fun CardMovie(movie: MovieModel, viewModel: PopularMoviesViewModel) {
 }
 
 @Composable
-fun StarRating(
+fun HeartRating(
     rating: Int, // de 0 a 5
     onRatingChanged: (Int) -> Unit
 ) {
@@ -93,8 +93,8 @@ fun StarRating(
         for (i in 1..5) {
             IconButton(onClick = { onRatingChanged(i) }) {
                 Icon(
-                    imageVector = if (i <= rating) Icons.Filled.Star else Icons.Outlined.Star,
-                    contentDescription = "$i estrellas",
+                    imageVector = if (i <= rating) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                    contentDescription = "$i corazones",
                     tint = if (i <= rating) Color(0xFFFFC107) else Color.Gray, // amarillo y gris
                     modifier = Modifier.size(32.dp)
                 )

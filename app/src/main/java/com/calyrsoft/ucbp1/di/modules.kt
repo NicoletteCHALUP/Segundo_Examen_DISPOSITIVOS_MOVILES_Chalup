@@ -26,6 +26,7 @@ import com.calyrsoft.ucbp1.features.movie.data.datasource.MovieRemoteDataSource
 import com.calyrsoft.ucbp1.features.movie.data.repository.MovieRepository
 import com.calyrsoft.ucbp1.features.movie.domain.repository.IMoviesRepository
 import com.calyrsoft.ucbp1.features.movie.domain.usecase.FetchPopularMoviesUseCase
+import com.calyrsoft.ucbp1.features.movie.domain.usecase.GetMovieCountUseCase
 import com.calyrsoft.ucbp1.features.movie.domain.usecase.RateMovieUseCase
 import com.calyrsoft.ucbp1.features.movie.presentation.PopularMoviesViewModel
 import com.calyrsoft.ucbp1.features.profile.application.ProfileViewModel
@@ -118,11 +119,24 @@ val appModule = module {
     single<IMoviesRepository> { MovieRepository(get(), get()) }
     factory { FetchPopularMoviesUseCase(get()) }
     factory { RateMovieUseCase(get()) }
-    viewModel{ PopularMoviesViewModel(get(), get()) }
-
+    factory { GetMovieCountUseCase(get()) } // Usa get() para obtener IMoviesRepository
     viewModel { NavigationViewModel() }
     single { LoginDataStore(androidContext()) }
     single<IRepositoryDataStore>{RepositoryDataStore(get())}
     factory { GetTokenUseCase(get()) }
     factory { SaveTokenUseCase(get()) }
+
+    // Define tus UseCases:
+    factory { FetchPopularMoviesUseCase(get()) } // 1. UseCase existente
+    factory { RateMovieUseCase(get()) }          // 2. UseCase existente
+    factory { GetMovieCountUseCase(get()) }      // 3. UseCase NUEVO
+
+// AHORA DEFINE EL VIEWMODEL CON LAS TRES DEPENDENCIAS
+    viewModel {
+        PopularMoviesViewModel(
+            get(), // Se inyecta FetchPopularMoviesUseCase
+            get(), // Se inyecta RateMovieUseCase
+            get()  // Se inyecta GetMovieCountUseCase <--- ¡AÑADIDO!
+        )
+    }
 }

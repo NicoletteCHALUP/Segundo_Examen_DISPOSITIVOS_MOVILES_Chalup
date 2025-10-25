@@ -16,22 +16,18 @@
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.Ucbp1">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+            android:theme="@style/Theme.App.Starting"> <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <!-- Para deep links -->
-            <!-- Deep links genérico para todos los hosts -->
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
                     android:scheme="ucbp1"
-                    android:host="*" />  <!-- Wildcard para cualquier host -->
-            </intent-filter>
+                    android:host="*" />  </intent-filter>
         </activity>
         <service
             android:name=".features.notification.data.service.FirebaseService"
@@ -41,5 +37,4 @@
             </intent-filter>
         </service>
     </application>
-
 </manifest>

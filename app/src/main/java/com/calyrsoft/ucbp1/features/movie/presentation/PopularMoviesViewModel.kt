@@ -1,10 +1,12 @@
 package com.calyrsoft.ucbp1.features.movie.presentation
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.calyrsoft.ucbp1.features.movie.domain.model.MovieModel
 import com.calyrsoft.ucbp1.features.movie.domain.usecase.FetchPopularMoviesUseCase
 import com.calyrsoft.ucbp1.features.movie.domain.usecase.RateMovieUseCase
+import com.calyrsoft.ucbp1.features.movie.domain.usecase.GetMovieCountUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,13 +15,26 @@ import kotlinx.coroutines.launch
 
 class PopularMoviesViewModel(
     private val fetchPopularMovies: FetchPopularMoviesUseCase,
-    private val rateMovieUseCase: RateMovieUseCase
+    private val rateMovieUseCase: RateMovieUseCase,
+    private val getMovieCountUseCase: GetMovieCountUseCase
 ): ViewModel() {
 
     sealed class UiState {
         object Loading : UiState()
         data class Success(val movies: List<MovieModel>) : UiState()
         data class Error(val message: String) : UiState()
+    }
+    val movieCount = mutableStateOf(0)
+
+    init {
+        // ... otras inicializaciones
+        loadMovieCount() // Cargar el conteo al iniciar
+    }
+
+    private fun loadMovieCount() {
+        viewModelScope.launch {
+            movieCount.value = getMovieCountUseCase.execute()
+        }
     }
 
     private val _state = MutableStateFlow<UiState>(UiState.Loading)

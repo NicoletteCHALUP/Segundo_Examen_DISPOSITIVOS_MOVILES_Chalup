@@ -21,4 +21,8 @@ interface IMovieDao {
 
     @Query("SELECT rate FROM movies WHERE id = :movieId LIMIT 1")
     suspend fun getRatingForMovie(movieId: Int): Int?
+
+    // NUEVO MÉTODO PARA LA TAREA #4
+    @Query("SELECT COUNT(id) FROM movies") // o COUNT(*)
+    suspend fun getCount(): Int
 }

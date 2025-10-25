@@ -13,4 +13,7 @@ class MovieLocalDataSource ( val dao: IMovieDao
         suspend fun getRatingForMovie(movieId: Int): Int {
             return dao.getRatingForMovie(movieId) ?: 0
         }
+        suspend fun getMovieCount(): Int {
+            return dao.getCount() // Llama al dao
+        }
     }

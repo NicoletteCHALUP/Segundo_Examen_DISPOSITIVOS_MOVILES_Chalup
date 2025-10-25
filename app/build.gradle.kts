@@ -5,6 +5,8 @@ plugins {
     alias(libs.plugins.google.gms.google.services)
     alias(libs.plugins.ksp)
 
+
+
 }
 
 android {
@@ -69,7 +71,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network)
     implementation(libs.androidx.navigation.compose)
-
+    implementation("androidx.core:core-splashscreen:1.0.1")
     //local bundle room
     implementation(libs.bundles.local)
     annotationProcessor(libs.room.compiler)
